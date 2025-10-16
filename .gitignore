@@ -1,0 +1,42 @@
+# Node / frontend artifacts
+node_modules/
+.pnpm-store/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/.turbo/
+frontend/pnpm-debug.log
+frontend/.env.local
+
+# Python compiled artifacts
+*.pyc
+
+# Python / backend artifacts
+server/.venv/
+server/__pycache__/
+server/.mypy_cache/
+server/.pytest_cache/
+server/.ruff_cache/
+server/.coverage
+server/uv.lock
+
+# Common tooling
+.DS_Store
+.env
+.env.*
+.idea/
+.vscode/
+*.log
+
+# Docker / runtime
+*.pid
+*.sock
+tmp/
+
+# Generated docs/builds
+docs/**/index.json
+
+
+# Data directory (PostgreSQL persistent data)
+data/
+!data/README.md

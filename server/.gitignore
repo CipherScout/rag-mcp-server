@@ -1,0 +1,22 @@
+# Virtual environments / dependency caches
+.venv/
+.uv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Coverage & profiling
+.coverage
+coverage.xml
+profiler.log
+
+# Logs & local env
+*.log
+.env
+.env.local
+
+# Build artifacts
+*.pyc
+dist/
+build/

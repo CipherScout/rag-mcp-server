@@ -1,0 +1,9 @@
+story: "Story 1.1: UV Backend Init"
+status: PASS
+summary: |
+  All scaffolding checkpoints are_complete: `uv lock` regenerated locally, smoke
+  validations executed (`just test-server`, `uv run alembic upgrade head`), and
+  the Justfile now exposes `alembic-up` / `alembic-down` recipes for migrations.
+issues: []
+risk_level: low
+recommendation: "No QA blockers; proceed with development per story tasks."
