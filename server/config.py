@@ -6,7 +6,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Final
 
-from pydantic import BaseSettings, Field
+from pydantic import Field
+from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
@@ -26,12 +27,13 @@ class Settings(BaseSettings):
     )
 
     class Config:
-        env_file = ".env"
-        env_prefix: Final[str] = "RAG_MCP_"
+        env_file = Path(__file__).parent.parent / ".env"
+        env_prefix: Final[str] = ""
+        extra = "ignore"
 
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     """Return singleton settings instance."""
 
-    return Settings(_env_file=Path(".env"))
+    return Settings()

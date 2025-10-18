@@ -128,6 +128,56 @@ just docker-up
 - Check init script executed: `docker logs rag-mcp-postgres | grep "CREATE EXTENSION"`
 - If missing, manually create: `docker exec rag-mcp-postgres psql -U raguser -d rag_mcp_db -c "CREATE EXTENSION vector;"`
 
+### Database Migrations (Alembic)
+
+The project uses Alembic for database schema migrations. Migrations are automatically applied on server startup.
+
+**Migration Commands:**
+
+```bash
+# Apply all pending migrations
+just alembic-up
+
+# Rollback last migration
+just alembic-down
+
+# View migration history
+just alembic-history
+
+# Check current migration revision
+just alembic-current
+
+# Create a new migration (for future use when models exist)
+just alembic-revision "migration message"
+```
+
+**Automatic Migration on Startup:**
+
+The FastMCP server automatically runs `alembic upgrade head` before starting, ensuring the database schema is always up-to-date. If migrations fail, the server will not start.
+
+**Migration Workflow:**
+
+1. **Creating Migrations:** Once SQLAlchemy models are defined (future stories), use `just alembic-revision "description"` to create a new migration file
+2. **Applying Migrations:** Run `just alembic-up` or let the server apply them automatically on startup
+3. **Rolling Back:** Use `just alembic-down` to undo the last migration
+
+**Troubleshooting:**
+
+**Database connection failed during migration:**
+- Ensure PostgreSQL is running: `just docker-up`
+- Verify `DATABASE_URL` in `.env` matches your PostgreSQL credentials
+- Check connection: `docker exec rag-mcp-postgres psql -U raguser -d rag_mcp_db -c "SELECT 1;"`
+
+**Revision not found:**
+- View migration history: `just alembic-history`
+- Ensure you're in the repository root when running commands
+- Check that `/server/migrations/versions/` contains migration files
+
+**Manual migration execution if server fails to start:**
+- Run migrations manually: `just alembic-up`
+- Check migration status: `just alembic-current`
+- View error details in server logs
+
 ## Repository Layout (excerpt)
 
 ```

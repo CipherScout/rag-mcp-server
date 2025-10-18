@@ -14,7 +14,7 @@ from alembic import context
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
-from server.config import get_settings
+from config import get_settings
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

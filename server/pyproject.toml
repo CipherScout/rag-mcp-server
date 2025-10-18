@@ -7,10 +7,12 @@ dependencies = [
     "alembic",
     "crawl4ai>=0.7.4",
     "fastmcp",
+    "mako",
     "ollama>=0.6.0",
     "pgvector",
     "psycopg[binary]",
     "pydantic",
+    "pydantic-settings",
     "structlog",
 ]
 

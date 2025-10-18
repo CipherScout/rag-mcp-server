@@ -45,6 +45,15 @@ alembic-up:
 alembic-down:
     cd server && uv run alembic downgrade -1
 
+alembic-history:
+    cd server && uv run alembic history
+
+alembic-current:
+    cd server && uv run alembic current
+
+alembic-revision message:
+    cd server && uv run alembic revision -m "{{message}}"
+
 # Docker convenience --------------------------------------------------------
 
 compose-up:
